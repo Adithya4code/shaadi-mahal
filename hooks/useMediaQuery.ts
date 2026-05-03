@@ -1,19 +1,19 @@
-'use client'
-import { useState, useEffect } from 'react'
+"use client";
+import { useState, useEffect } from "react";
 
 export function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(false)
+  const [matches, setMatches] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia(query)
-    setMatches(mq.matches)
-    const handler = (e: MediaQueryListEvent) => setMatches(e.matches)
-    mq.addEventListener('change', handler)
-    return () => mq.removeEventListener('change', handler)
-  }, [query])
-  return matches
+    const mq = window.matchMedia(query);
+    setMatches(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setMatches(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, [query]);
+  return matches;
 }
 
 // Convenience hooks
-export const useIsMobile  = () => useMediaQuery('(max-width: 768px)')
-export const useIsTablet  = () => useMediaQuery('(max-width: 1024px)')
-export const useIsDesktop = () => useMediaQuery('(min-width: 1025px)')
+export const useIsMobile = () => useMediaQuery("(max-width: 768px)");
+export const useIsTablet = () => useMediaQuery("(max-width: 1024px)");
+export const useIsDesktop = () => useMediaQuery("(min-width: 1025px)");

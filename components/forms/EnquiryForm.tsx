@@ -1,127 +1,249 @@
-'use client'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
-import { enquirySchema, type EnquirySchema } from '@/lib/enquirySchema'
+"use client";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
+import { enquirySchema, type EnquirySchema } from "@/lib/enquirySchema";
 
-const PACKAGES = ['Essential', 'Classic', 'Premium', 'Not sure yet'] as const
+const PACKAGES = ["Essential", "Classic", "Premium", "Not sure yet"] as const;
 
 interface Props {
-  source?: string
-  onSuccess?: () => void
-  compact?: boolean
+  source?: string;
+  onSuccess?: () => void;
+  compact?: boolean;
 }
 
-export default function EnquiryForm({ source = '', onSuccess, compact = false }: Props) {
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+export default function EnquiryForm({
+  source = "",
+  onSuccess,
+  compact = false,
+}: Props) {
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
 
-  const { register, handleSubmit, formState: { errors }, reset } = useForm<EnquirySchema>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm<EnquirySchema>({
     resolver: zodResolver(enquirySchema),
-    defaultValues: { package: 'Not sure yet', source },
-  })
+    defaultValues: { package: "Not sure yet", source },
+  });
 
   const onSubmit = async (data: EnquirySchema) => {
-    setStatus('loading')
+    setStatus("loading");
     try {
-      const res = await fetch('/api/enquiry', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
-      })
-      if (!res.ok) throw new Error()
-      setStatus('success')
-      reset()
-      onSuccess?.()
+      });
+      if (!res.ok) throw new Error();
+      setStatus("success");
+      reset();
+      onSuccess?.();
     } catch {
-      setStatus('error')
+      setStatus("error");
     }
-  }
+  };
 
-  const field = (label: string, error?: string, children: React.ReactNode = null) => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-      <label style={{ fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', color: 'rgba(201,151,58,0.8)', fontFamily: 'var(--font-body)' }}>{label}</label>
+  const field = (
+    label: string,
+    error?: string,
+    children: React.ReactNode = null,
+  ) => (
+    <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+      <label
+        style={{
+          fontSize: "10px",
+          letterSpacing: "2px",
+          textTransform: "uppercase",
+          color: "rgba(201,151,58,0.8)",
+          fontFamily: "var(--font-body)",
+        }}
+      >
+        {label}
+      </label>
       {children}
-      {error && <span style={{ fontSize: '11px', color: '#e87070' }}>{error}</span>}
+      {error && (
+        <span style={{ fontSize: "11px", color: "#e87070" }}>{error}</span>
+      )}
     </div>
-  )
+  );
 
-  if (status === 'success') return (
-    <div style={{ textAlign: 'center', padding: compact ? '32px 0' : '64px 0' }}>
-      <div style={{ fontSize: '32px', marginBottom: '16px' }}>◆</div>
-      <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', fontWeight: 300, color: 'var(--gold-light)', marginBottom: '12px' }}>
-        We've received your story.
-      </h3>
-      <p style={{ fontSize: 'var(--text-small)', color: 'var(--text-dim)', maxWidth: '320px', margin: '0 auto' }}>
-        Our team will call you within 24 hours to begin crafting your celebration.
-      </p>
-    </div>
-  )
+  if (status === "success")
+    return (
+      <div
+        style={{ textAlign: "center", padding: compact ? "32px 0" : "64px 0" }}
+      >
+        <div style={{ fontSize: "32px", marginBottom: "16px" }}>◆</div>
+        <h3
+          style={{
+            fontFamily: "var(--font-display)",
+            fontSize: "28px",
+            fontWeight: 300,
+            color: "var(--gold-light)",
+            marginBottom: "12px",
+          }}
+        >
+          We've received your story.
+        </h3>
+        <p
+          style={{
+            fontSize: "var(--text-small)",
+            color: "var(--text-dim)",
+            maxWidth: "320px",
+            margin: "0 auto",
+          }}
+        >
+          Our team will call you within 24 hours to begin crafting your
+          celebration.
+        </p>
+      </div>
+    );
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} style={{ display: 'flex', flexDirection: 'column', gap: compact ? '16px' : '20px' }}>
-      <input type="hidden" {...register('source')} />
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: compact ? "16px" : "20px",
+      }}
+    >
+      <input type="hidden" {...register("source")} />
 
       {/* Row 1 — Names */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-        {field('Your Name *', errors.name?.message,
-          <input className="input-base" placeholder="Priya" {...register('name')} />
+      <div
+        style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}
+      >
+        {field(
+          "Your Name *",
+          errors.name?.message,
+          <input
+            className="input-base"
+            placeholder="Priya"
+            {...register("name")}
+          />,
         )}
-        {field('Partner\'s Name', errors.partnerName?.message,
-          <input className="input-base" placeholder="Arjun" {...register('partnerName')} />
+        {field(
+          "Partner's Name",
+          errors.partnerName?.message,
+          <input
+            className="input-base"
+            placeholder="Arjun"
+            {...register("partnerName")}
+          />,
         )}
       </div>
 
       {/* Row 2 — Phone + Date */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-        {field('Mobile Number *', errors.phone?.message,
-          <input className="input-base" placeholder="98765 43210" maxLength={10} {...register('phone')} />
+      <div
+        style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}
+      >
+        {field(
+          "Mobile Number *",
+          errors.phone?.message,
+          <input
+            className="input-base"
+            placeholder="98765 43210"
+            maxLength={10}
+            {...register("phone")}
+          />,
         )}
-        {field('Wedding Date', errors.weddingDate?.message,
-          <input className="input-base" type="date" {...register('weddingDate')} style={{ colorScheme: 'dark' }} />
+        {field(
+          "Wedding Date",
+          errors.weddingDate?.message,
+          <input
+            className="input-base"
+            type="date"
+            {...register("weddingDate")}
+            style={{ colorScheme: "dark" }}
+          />,
         )}
       </div>
 
       {/* Package */}
-      {field('Package Interest *', errors.package?.message,
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px' }}>
+      {field(
+        "Package Interest *",
+        errors.package?.message,
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(4, 1fr)",
+            gap: "8px",
+          }}
+        >
           {PACKAGES.map((pkg) => {
-            const { ref, ...rest } = register('package')
+            const { ref, ...rest } = register("package");
             return (
-              <label key={pkg} style={{ position: 'relative', cursor: 'pointer' }}>
-                <input type="radio" value={pkg} ref={ref} {...rest} style={{ position: 'absolute', opacity: 0 }} />
-                <div style={{
-                  padding: '10px 6px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)',
-                  textAlign: 'center', fontSize: '9px', letterSpacing: '1.5px', textTransform: 'uppercase',
-                  fontFamily: 'var(--font-body)', color: 'var(--text-dim)',
-                  transition: 'all var(--t-fast)', userSelect: 'none',
-                }}>
+              <label
+                key={pkg}
+                style={{ position: "relative", cursor: "pointer" }}
+              >
+                <input
+                  type="radio"
+                  value={pkg}
+                  ref={ref}
+                  {...rest}
+                  style={{ position: "absolute", opacity: 0 }}
+                />
+                <div
+                  style={{
+                    padding: "10px 6px",
+                    borderRadius: "var(--radius-sm)",
+                    border: "1px solid var(--border)",
+                    textAlign: "center",
+                    fontSize: "9px",
+                    letterSpacing: "1.5px",
+                    textTransform: "uppercase",
+                    fontFamily: "var(--font-body)",
+                    color: "var(--text-dim)",
+                    transition: "all var(--t-fast)",
+                    userSelect: "none",
+                  }}
+                >
                   {pkg}
                 </div>
               </label>
-            )
+            );
           })}
-        </div>
+        </div>,
       )}
 
       {/* Message */}
-      {!compact && field('Your Vision (optional)', errors.message?.message,
-        <textarea className="input-base" rows={3} placeholder="Tell us about your dream wedding..."
-          style={{ resize: 'vertical' }} {...register('message')} />
-      )}
+      {!compact &&
+        field(
+          "Your Vision (optional)",
+          errors.message?.message,
+          <textarea
+            className="input-base"
+            rows={3}
+            placeholder="Tell us about your dream wedding..."
+            style={{ resize: "vertical" }}
+            {...register("message")}
+          />,
+        )}
 
-      {status === 'error' && (
-        <p style={{ fontSize: '12px', color: '#e87070', textAlign: 'center' }}>
+      {status === "error" && (
+        <p style={{ fontSize: "12px", color: "#e87070", textAlign: "center" }}>
           Something went wrong. Please try WhatsApp or call us directly.
         </p>
       )}
 
       <button
         type="submit"
-        disabled={status === 'loading'}
+        disabled={status === "loading"}
         className="btn-primary"
-        style={{ width: '100%', justifyContent: 'center', opacity: status === 'loading' ? 0.6 : 1 }}
+        style={{
+          width: "100%",
+          justifyContent: "center",
+          opacity: status === "loading" ? 0.6 : 1,
+        }}
       >
-        {status === 'loading' ? 'Sending…' : 'Send Enquiry ◆'}
+        {status === "loading" ? "Sending…" : "Send Enquiry ◆"}
       </button>
     </form>
-  )
+  );
 }

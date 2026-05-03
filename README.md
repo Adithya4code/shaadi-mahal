@@ -1,55 +1,46 @@
-# Shaadi Mahal
+# Shaadi Mahal — Production Blueprint
 
-> "Where love becomes a legend." — Bangalore's finest wedding management studio.
+> "Where love becomes a legend."
 
-## Step 1 — Project Setup
-
-Copy all files from this scaffold into your project directory, then run:
+## Quick Start
 
 ```bash
 npm install
+cp .env.local.template .env.local   # fill in your keys
+npm run dev                          # → localhost:3000
 ```
 
-Copy the env template:
+## Deploy to Vercel
+
 ```bash
-cp .env.local.template .env.local
-# Then edit .env.local with your actual Resend API key and WhatsApp number
+npm i -g vercel && vercel
 ```
 
-Start the dev server:
-```bash
-npm run dev
-```
+Set these env vars in the Vercel dashboard:
+- `RESEND_API_KEY`
+- `NEXT_PUBLIC_WHATSAPP_NUMBER` (e.g. 919876543210)
+- `RESEND_FROM_EMAIL`
+- `RESEND_TO_EMAIL`
 
-Visit [http://localhost:3000](http://localhost:3000) — you should see the Shaadi Mahal placeholder page confirming Step 1 is complete.
+## Pre-Launch Checklist
 
----
+- [ ] Real Resend API key + verified sender domain
+- [ ] Real WhatsApp number
+- [ ] Replace Unsplash images with actual wedding photos in `lib/images.ts`
+- [ ] Update `SITE` config in `lib/constants.ts`
+- [ ] Add `public/og-image.jpg` (1200×630)
+- [ ] Add `public/favicon.ico`
+- [ ] Update Google Maps embed in `app/contact/page.tsx`
+- [ ] `npm run build` passes with zero errors
 
-## Build Steps Progress
+## Pages
 
-| Step | Name | Status |
-|------|------|--------|
-| 01 | Project Initialization | ✓ Complete |
-| 02 | Design System Foundation | ⏳ Next |
-| 03 | Global Layout Components | — |
-| 04 | Animation Infrastructure | — |
-| 05 | Enquiry Form + API Route | — |
-| 06 | Homepage H1–H3 | — |
-| 07 | Homepage H4–H7 | — |
-| 08 | Gallery Page | — |
-| 09 | Packages Page | — |
-| 10 | Services Page | — |
-| 11 | About + Contact Pages | — |
-| 12 | Polish, SEO & Deploy | — |
-
----
-
-## Tech Stack
-
-- **Framework:** Next.js 15 (App Router, TypeScript)
-- **Styling:** Tailwind v4 + CSS custom properties
-- **Animation:** GSAP + Framer Motion + Lenis (smooth scroll)
-- **Forms:** react-hook-form + zod
-- **Email:** Resend
-- **Images:** Unsplash (via next/image)
-- **Deploy:** Vercel
+| Route | File |
+|-------|------|
+| / | app/page.tsx |
+| /services | app/services/page.tsx |
+| /gallery | app/gallery/page.tsx |
+| /packages | app/packages/page.tsx |
+| /about | app/about/page.tsx |
+| /contact | app/contact/page.tsx |
+| /api/enquiry | app/api/enquiry/route.ts |
