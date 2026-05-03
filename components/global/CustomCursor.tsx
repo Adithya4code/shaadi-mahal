@@ -1,18 +1,23 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
 
+  // 1. Add mounted state
+  const [mounted, setMounted] = useState(false);
+
   useEffect(() => {
+    // 2. Check for touch devices or SSR immediately
     if (typeof window === "undefined") return;
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
+    // 3. Signal that we are ready to render on the client
+    setMounted(true);
+
     document.body.style.cursor = "none";
 
-    // Separate mouse pos from ring pos — avoids reading .style.transform back
-    // which forces a style recalc on every frame.
     let mx = 0,
       my = 0;
     let rx = 0,
@@ -25,19 +30,14 @@ export default function CustomCursor() {
       my = e.clientY;
     };
 
-    // Event delegation: one listener on document instead of N on every a/button.
-    // Also catches dynamically added elements that the old approach missed.
     const onMouseOver = (e: MouseEvent) => {
       const target = e.target as Element;
-      if (target.closest("a, button")) {
-        isHovering = true;
-      }
+      if (target.closest("a, button")) isHovering = true;
     };
+
     const onMouseOut = (e: MouseEvent) => {
       const target = e.target as Element;
-      if (target.closest("a, button")) {
-        isHovering = false;
-      }
+      if (target.closest("a, button")) isHovering = false;
     };
 
     window.addEventListener("mousemove", onMove, { passive: true });
@@ -45,23 +45,17 @@ export default function CustomCursor() {
     document.addEventListener("mouseout", onMouseOut, { passive: true });
 
     const tick = () => {
-      // Lerp ring toward cursor
       rx += (mx - rx) * 0.12;
       ry += (my - ry) * 0.12;
 
-      const dot = dotRef.current;
-      const ring = ringRef.current;
-
-      if (dot) {
-        // Use willChange + translate3d for GPU compositing
-        dot.style.translate = `${mx - 4}px ${my - 4}px`;
+      if (dotRef.current) {
+        dotRef.current.style.translate = `${mx - 4}px ${my - 4}px`;
       }
-      if (ring) {
+      if (ringRef.current) {
         const scale = isHovering ? 1.8 : 1;
-        ring.style.translate = `${rx - 20}px ${ry - 20}px`;
-        ring.style.scale = `${scale}`;
+        ringRef.current.style.translate = `${rx - 20}px ${ry - 20}px`;
+        ringRef.current.style.scale = `${scale}`;
       }
-
       rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);
@@ -75,9 +69,12 @@ export default function CustomCursor() {
     };
   }, []);
 
+  // 4. IMPORTANT: If not mounted, return null so the server
+  // and the initial client pass both render NOTHING.
+  if (!mounted) return null;
+
   return (
     <>
-      {/* Dot: instant, no lag */}
       <div
         ref={dotRef}
         style={{
@@ -88,12 +85,11 @@ export default function CustomCursor() {
           height: "8px",
           background: "var(--gold)",
           borderRadius: "50%",
-          zIndex: "var(--z-cursor)" as string,
+          zIndex: 9999,
           pointerEvents: "none",
           willChange: "translate",
         }}
       />
-      {/* Ring: lagged, scales on hover */}
       <div
         ref={ringRef}
         style={{
@@ -104,10 +100,10 @@ export default function CustomCursor() {
           height: "40px",
           border: "1px solid rgba(201,151,58,0.5)",
           borderRadius: "50%",
-          zIndex: "var(--z-cursor)" as string,
+          zIndex: 9999,
           pointerEvents: "none",
           willChange: "translate, scale",
-          transition: "scale 0.18s ease", // only animate scale via CSS, translate via JS
+          transition: "scale 0.18s ease",
         }}
       />
     </>

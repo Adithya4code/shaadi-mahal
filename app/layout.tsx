@@ -6,7 +6,7 @@ import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/global/SmoothScroll";
 import CustomCursor from "@/components/global/CustomCursor";
 import WhatsAppFAB from "@/components/global/WhatsAppFAB";
-import PageTransition from "@/components/global/PageTransition";
+import NavigationProgress from "@/components/global/NavigationProgress";
 import { EnquiryModalProvider } from "@/context/EnquiryModalContext";
 import EnquiryModal from "@/components/forms/EnquiryModal";
 import LoadingScreen from "@/components/global/LoadingScreen";
@@ -32,24 +32,12 @@ export const metadata: Metadata = {
   },
   description:
     "Bangalore's finest wedding management studio. Floral décor, lighting design, mehendi, catering coordination and full planning for your perfect wedding.",
-  keywords: [
-    "wedding planners bangalore",
-    "wedding decorators bangalore",
-    "shaadi mahal",
-  ],
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: "https://shaadimahal.in",
     siteName: "Shaadi Mahal",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Shaadi Mahal — Where love becomes a legend",
-      },
-    ],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
@@ -64,13 +52,12 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${cormorant.variable} ${dmSans.variable}`}>
         <EnquiryModalProvider>
+          <NavigationProgress />
           <SmoothScroll>
-            <CustomCursor />
             <LoadingScreen />
+            <CustomCursor />
             <Navbar />
-            <main style={{ paddingTop: "64px" }}>
-              <PageTransition>{children}</PageTransition>
-            </main>
+            <main style={{ paddingTop: "64px" }}>{children}</main>
             <Footer />
             <WhatsAppFAB />
             <EnquiryModal />

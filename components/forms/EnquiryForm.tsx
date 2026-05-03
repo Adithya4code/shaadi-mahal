@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { enquirySchema, type EnquirySchema } from "@/lib/enquirySchema";
+import { cn } from "@/lib/utils"; // Ensure this import exists
 
 const PACKAGES = ["Essential", "Classic", "Premium", "Not sure yet"] as const;
 
@@ -26,10 +27,14 @@ export default function EnquiryForm({
     handleSubmit,
     formState: { errors },
     reset,
+    watch, // Added watch to track form state changes
   } = useForm<EnquirySchema>({
     resolver: zodResolver(enquirySchema),
     defaultValues: { package: "Not sure yet", source },
   });
+
+  // Watch the package field so the UI re-renders when a radio is selected
+  const selectedPackage = watch("package");
 
   const onSubmit = async (data: EnquirySchema) => {
     setStatus("loading");
@@ -169,6 +174,7 @@ export default function EnquiryForm({
         "Package Interest *",
         errors.package?.message,
         <div
+          className="grid gap-2"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(4, 1fr)",
@@ -177,6 +183,8 @@ export default function EnquiryForm({
         >
           {PACKAGES.map((pkg) => {
             const { ref, ...rest } = register("package");
+            const isActive = selectedPackage === pkg; // Check if this option is selected
+
             return (
               <label
                 key={pkg}
@@ -190,18 +198,21 @@ export default function EnquiryForm({
                   style={{ position: "absolute", opacity: 0 }}
                 />
                 <div
+                  className={cn(
+                    "transition-all duration-200 text-center select-none",
+                    isActive
+                      ? "bg-[var(--gold)] text-[var(--off-black)] border-[var(--gold)] shadow-lg scale-[1.02]"
+                      : "border-[var(--border)] text-[var(--text-dim)] hover:border-[var(--gold)]",
+                  )}
                   style={{
                     padding: "10px 6px",
                     borderRadius: "var(--radius-sm)",
-                    border: "1px solid var(--border)",
-                    textAlign: "center",
+                    borderWidth: "1px",
+                    borderStyle: "solid",
                     fontSize: "9px",
                     letterSpacing: "1.5px",
                     textTransform: "uppercase",
                     fontFamily: "var(--font-body)",
-                    color: "var(--text-dim)",
-                    transition: "all var(--t-fast)",
-                    userSelect: "none",
                   }}
                 >
                   {pkg}

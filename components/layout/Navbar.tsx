@@ -1,12 +1,12 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { NAV_LINKS } from "@/lib/constants";
-import { cn } from "@/lib/utils";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -16,6 +16,11 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close mobile menu on route change
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
   return (
     <header
       style={{
@@ -24,10 +29,11 @@ export default function Navbar() {
         left: 0,
         right: 0,
         zIndex: "var(--z-sticky)" as string,
-        background: scrolled ? "rgba(13,8,2,0.96)" : "rgba(13,8,2,0.80)",
-        backdropFilter: "blur(24px)",
+        background: scrolled ? "rgba(13,8,2,0.97)" : "rgba(13,8,2,0.82)",
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
         borderBottom: "1px solid var(--border)",
-        transition: "background var(--t-normal)",
+        transition: "background 0.3s ease",
       }}
     >
       <nav
@@ -44,48 +50,55 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           href="/"
+          prefetch
           style={{
             fontFamily: "var(--font-display), serif",
             fontSize: "20px",
             fontWeight: 300,
             letterSpacing: "0.5px",
             color: "var(--ivory)",
-            whiteSpace: "nowrap",
           }}
         >
           Shaadi{" "}
           <em style={{ fontStyle: "italic", color: "var(--gold)" }}>Mahal</em>
         </Link>
 
-        {/* Desktop Links */}
+        {/* Desktop links */}
         <div
-          style={{ display: "flex", alignItems: "center", gap: "4px" }}
           className="hidden-mobile"
+          style={{ display: "flex", alignItems: "center", gap: "4px" }}
         >
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              style={{
-                padding: "8px 16px",
-                fontSize: "var(--text-micro)",
-                letterSpacing: "2.5px",
-                textTransform: "uppercase",
-                color:
-                  pathname === link.href ? "var(--gold)" : "var(--text-dim)",
-                borderBottom:
-                  pathname === link.href
-                    ? "1px solid var(--gold)"
-                    : "1px solid transparent",
-                transition: "color var(--t-fast), border-color var(--t-fast)",
-                fontFamily: "var(--font-body), sans-serif",
-              }}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const active = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                prefetch
+                style={{
+                  padding: "8px 16px",
+                  fontSize: "var(--text-micro)",
+                  letterSpacing: "2.5px",
+                  textTransform: "uppercase",
+                  color: active ? "var(--gold)" : "var(--text-dim)",
+                  borderBottom: `1px solid ${active ? "var(--gold)" : "transparent"}`,
+                  transition: "color 0.15s ease, border-color 0.15s ease",
+                  fontFamily: "var(--font-body), sans-serif",
+                }}
+                onMouseEnter={(e) => {
+                  if (!active) e.currentTarget.style.color = "var(--ivory)";
+                }}
+                onMouseLeave={(e) => {
+                  if (!active) e.currentTarget.style.color = "var(--text-dim)";
+                }}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
           <Link
             href="/contact"
+            prefetch
             className="btn-primary"
             style={{
               marginLeft: "16px",
@@ -97,17 +110,20 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile Hamburger */}
+        {/* Mobile hamburger */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
+          className="show-mobile"
           style={{
             display: "none",
             flexDirection: "column",
             gap: "5px",
             padding: "8px",
+            cursor: "pointer",
+            border: "none",
+            background: "none",
           }}
-          className="show-mobile"
         >
           {[0, 1, 2].map((i) => (
             <span
@@ -117,27 +133,27 @@ export default function Navbar() {
                 width: "22px",
                 height: "1px",
                 background: "var(--gold)",
-                transition: "var(--t-fast)",
+                transition: "0.2s ease",
               }}
             />
           ))}
         </button>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile menu */}
       {menuOpen && (
         <div
           style={{
-            background: "var(--off-black)",
+            background: "rgba(13,8,2,0.98)",
             borderTop: "1px solid var(--border)",
-            padding: "24px var(--sec-x-sm)",
+            padding: "20px var(--sec-x-sm) 28px",
           }}
         >
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              onClick={() => setMenuOpen(false)}
+              prefetch
               style={{
                 display: "block",
                 padding: "14px 0",
@@ -155,7 +171,7 @@ export default function Navbar() {
           ))}
           <Link
             href="/contact"
-            onClick={() => setMenuOpen(false)}
+            prefetch
             className="btn-primary"
             style={{ display: "inline-flex", marginTop: "20px" }}
           >
