@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 
@@ -7,7 +5,7 @@ export default function Footer() {
   return (
     <footer
       style={{
-        background: "var(--off-black)",
+        background: "var(--bg-hero)",
         borderTop: "1px solid var(--border)",
         paddingTop: "64px",
         paddingBottom: "40px",
@@ -28,7 +26,6 @@ export default function Footer() {
             marginBottom: "56px",
           }}
         >
-          {/* Brand */}
           <div>
             <div
               style={{
@@ -36,6 +33,7 @@ export default function Footer() {
                 fontSize: "28px",
                 fontWeight: 300,
                 marginBottom: "12px",
+                color: "var(--text-full)",
               }}
             >
               Shaadi{" "}
@@ -61,7 +59,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Navigation */}
           <div>
             <div className="label" style={{ marginBottom: "20px" }}>
               Explore
@@ -75,21 +72,13 @@ export default function Footer() {
                   marginBottom: "12px",
                   fontSize: "var(--text-small)",
                   color: "var(--text-dim)",
-                  transition: "color var(--t-fast)",
                 }}
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.color = "var(--gold)")
-                }
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.color = "var(--text-dim)")
-                }
               >
                 {link.label}
               </Link>
             ))}
           </div>
 
-          {/* Contact */}
           <div>
             <div className="label" style={{ marginBottom: "20px" }}>
               Get in Touch
@@ -137,7 +126,6 @@ export default function Footer() {
             </a>
           </div>
 
-          {/* Quote CTA */}
           <div>
             <div className="label" style={{ marginBottom: "20px" }}>
               Begin Your Story
@@ -159,7 +147,6 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar */}
         <div
           style={{
             borderTop: "1px solid var(--border)",

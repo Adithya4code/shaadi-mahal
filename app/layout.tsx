@@ -7,9 +7,10 @@ import SmoothScroll from "@/components/global/SmoothScroll";
 import CustomCursor from "@/components/global/CustomCursor";
 import WhatsAppFAB from "@/components/global/WhatsAppFAB";
 import NavigationProgress from "@/components/global/NavigationProgress";
+import ThemeToggle from "@/components/global/ThemeToggle";
 import { EnquiryModalProvider } from "@/context/EnquiryModalContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import EnquiryModal from "@/components/forms/EnquiryModal";
-import LoadingScreen from "@/components/global/LoadingScreen";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -49,20 +50,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <body className={`${cormorant.variable} ${dmSans.variable}`}>
-        <EnquiryModalProvider>
-          <NavigationProgress />
-          <SmoothScroll>
-            <LoadingScreen />
-            <CustomCursor />
-            <Navbar />
-            <main style={{ paddingTop: "64px" }}>{children}</main>
-            <Footer />
-            <WhatsAppFAB />
-            <EnquiryModal />
-          </SmoothScroll>
-        </EnquiryModalProvider>
+        <ThemeProvider>
+          <EnquiryModalProvider>
+            <NavigationProgress />
+            <SmoothScroll>
+              <CustomCursor />
+              <Navbar />
+              <main style={{ paddingTop: "64px" }}>{children}</main>
+              <Footer />
+              <WhatsAppFAB />
+              <ThemeToggle />
+              <EnquiryModal />
+            </SmoothScroll>
+          </EnquiryModalProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

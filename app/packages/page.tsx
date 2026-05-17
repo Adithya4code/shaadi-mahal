@@ -24,10 +24,9 @@ export default function PackagesPage() {
 
   return (
     <>
-      {/* Hero */}
       <section
         style={{
-          background: "var(--off-black)",
+          background: "var(--bg-hero)",
           padding: "calc(var(--sec-y)*1.1) var(--sec-x) var(--sec-y)",
           textAlign: "center",
         }}
@@ -46,7 +45,6 @@ export default function PackagesPage() {
               fontFamily: "var(--font-display)",
               fontSize: "var(--text-h1)",
               fontWeight: 300,
-              color: "var(--ivory)",
               lineHeight: 1.08,
               marginBottom: "20px",
             }}
@@ -67,17 +65,15 @@ export default function PackagesPage() {
               lineHeight: 1.8,
             }}
           >
-            Three thoughtfully designed packages. Every tier delivers the same
-            obsessive standard of care — the scope simply grows with your
-            vision.
+            Three thoughtfully designed packages — every tier delivers the same
+            obsessive standard of care.
           </p>
         </div>
       </section>
 
-      {/* Package Cards */}
       <section
         style={{
-          background: "var(--charcoal)",
+          background: "var(--bg-body)",
           padding: "var(--sec-y) var(--sec-x)",
         }}
       >
@@ -101,12 +97,11 @@ export default function PackagesPage() {
                   borderRadius: "var(--radius-lg)",
                   border: `1px solid ${pkg.featured ? "var(--gold)" : "var(--border)"}`,
                   background: pkg.featured
-                    ? "rgba(201,151,58,0.06)"
-                    : "var(--glass)",
+                    ? "var(--pill-gold-bg, rgba(201,151,58,0.05))"
+                    : "var(--bg-card)",
                   overflow: "hidden",
                 }}
               >
-                {/* Featured badge */}
                 {pkg.featured && (
                   <div
                     style={{
@@ -114,7 +109,7 @@ export default function PackagesPage() {
                       top: "20px",
                       right: "20px",
                       background: "var(--gold)",
-                      color: "var(--off-black)",
+                      color: "var(--bg-hero)",
                       fontSize: "8px",
                       letterSpacing: "2px",
                       textTransform: "uppercase",
@@ -127,9 +122,7 @@ export default function PackagesPage() {
                     Most Popular
                   </div>
                 )}
-
                 <div style={{ padding: "40px 32px" }}>
-                  {/* Tier label */}
                   <div className="label" style={{ marginBottom: "8px" }}>
                     {pkg.tier}
                   </div>
@@ -138,7 +131,6 @@ export default function PackagesPage() {
                       fontFamily: "var(--font-display)",
                       fontSize: "32px",
                       fontWeight: 300,
-                      color: "var(--ivory)",
                       marginBottom: "12px",
                     }}
                   >
@@ -154,8 +146,6 @@ export default function PackagesPage() {
                   >
                     {pkg.tagline}
                   </p>
-
-                  {/* Divider */}
                   <div
                     style={{
                       height: "1px",
@@ -163,8 +153,6 @@ export default function PackagesPage() {
                       marginBottom: "28px",
                     }}
                   />
-
-                  {/* Includes */}
                   <div style={{ marginBottom: "24px" }}>
                     <div
                       style={{
@@ -210,8 +198,6 @@ export default function PackagesPage() {
                       </div>
                     ))}
                   </div>
-
-                  {/* Excludes */}
                   {pkg.excludes.length > 0 && (
                     <div style={{ marginBottom: "32px" }}>
                       <div
@@ -259,8 +245,6 @@ export default function PackagesPage() {
                       ))}
                     </div>
                   )}
-
-                  {/* CTA */}
                   <button
                     onClick={() => open(`Package — ${pkg.tier}`)}
                     className={pkg.featured ? "btn-primary" : "btn-ghost"}
@@ -269,8 +253,6 @@ export default function PackagesPage() {
                     Get Started
                   </button>
                 </div>
-
-                {/* Bottom accent line on featured */}
                 {pkg.featured && (
                   <div
                     style={{
@@ -284,7 +266,6 @@ export default function PackagesPage() {
             ))}
           </div>
 
-          {/* Not sure CTA */}
           <div
             data-reveal
             style={{
@@ -293,7 +274,7 @@ export default function PackagesPage() {
               padding: "36px",
               borderRadius: "var(--radius-md)",
               border: "1px solid var(--border)",
-              background: "var(--glass)",
+              background: "var(--bg-section)",
             }}
           >
             <p
@@ -301,7 +282,6 @@ export default function PackagesPage() {
                 fontFamily: "var(--font-display)",
                 fontSize: "22px",
                 fontWeight: 300,
-                color: "var(--ivory)",
                 marginBottom: "8px",
               }}
             >
@@ -326,10 +306,9 @@ export default function PackagesPage() {
         </div>
       </section>
 
-      {/* Comparison Table */}
       <section
         style={{
-          background: "var(--charcoal-2)",
+          background: "var(--bg-section)",
           padding: "var(--sec-y) var(--sec-x)",
         }}
       >
@@ -348,13 +327,11 @@ export default function PackagesPage() {
                 fontFamily: "var(--font-display)",
                 fontSize: "var(--text-h2)",
                 fontWeight: 300,
-                color: "var(--ivory)",
               }}
             >
               Feature comparison
             </h2>
           </div>
-
           <div
             data-reveal
             style={{
@@ -370,9 +347,13 @@ export default function PackagesPage() {
                 minWidth: "600px",
               }}
             >
-              {/* Header */}
               <thead>
-                <tr style={{ borderBottom: "1px solid var(--border)" }}>
+                <tr
+                  style={{
+                    borderBottom: "1px solid var(--border)",
+                    background: "var(--bg-card)",
+                  }}
+                >
                   <th
                     style={{
                       padding: "20px 24px",
@@ -397,7 +378,7 @@ export default function PackagesPage() {
                         fontFamily: "var(--font-display)",
                         fontSize: "18px",
                         fontWeight: 300,
-                        color: i === 1 ? "var(--gold)" : "var(--ivory)",
+                        color: i === 1 ? "var(--gold)" : "var(--text-full)",
                       }}
                     >
                       {tier}
@@ -412,10 +393,10 @@ export default function PackagesPage() {
                     style={{
                       borderBottom:
                         i < PACKAGE_FEATURES.length - 1
-                          ? "1px solid rgba(201,151,58,0.08)"
+                          ? "1px solid var(--border)"
                           : "none",
                       background:
-                        i % 2 === 0 ? "transparent" : "rgba(255,255,255,0.015)",
+                        i % 2 === 0 ? "var(--bg-card)" : "var(--bg-body)",
                     }}
                   >
                     <td style={{ padding: "16px 24px" }}>
@@ -447,7 +428,8 @@ export default function PackagesPage() {
                       style={{
                         padding: "16px 24px",
                         textAlign: "center",
-                        background: "rgba(201,151,58,0.03)",
+                        background:
+                          "var(--pill-gold-bg, rgba(201,151,58,0.04))",
                       }}
                     >
                       <InclusionIcon status={feature.classic} />
@@ -460,8 +442,6 @@ export default function PackagesPage() {
               </tbody>
             </table>
           </div>
-
-          {/* Legend */}
           <div
             data-reveal
             style={{
@@ -477,7 +457,7 @@ export default function PackagesPage() {
               {
                 icon: "◐",
                 color: "var(--marigold)",
-                label: "Partially included (see note)",
+                label: "Partially included",
               },
               { icon: "—", color: "var(--text-faint)", label: "Not included" },
             ].map(({ icon, color, label }) => (
@@ -499,13 +479,12 @@ export default function PackagesPage() {
         </div>
       </section>
 
-      {/* Bottom CTA */}
       <section
         style={{
           background: "var(--burgundy)",
           padding: "80px var(--sec-x)",
           textAlign: "center",
-          borderTop: "1px solid rgba(201,151,58,0.2)",
+          borderTop: "1px solid var(--border)",
         }}
       >
         <div style={{ maxWidth: "640px", margin: "0 auto" }}>
@@ -515,7 +494,7 @@ export default function PackagesPage() {
               fontFamily: "var(--font-display)",
               fontSize: "clamp(32px,4vw,56px)",
               fontWeight: 300,
-              color: "var(--ivory)",
+              color: "#FAF7F2",
               marginBottom: "16px",
             }}
           >
@@ -525,13 +504,12 @@ export default function PackagesPage() {
             data-reveal
             style={{
               fontSize: "var(--text-small)",
-              color: "var(--blush)",
+              color: "rgba(232,197,176,0.85)",
               lineHeight: 1.8,
               marginBottom: "36px",
             }}
           >
-            Fill in a quick enquiry and our lead planner will call you within 24
-            hours to walk you through the right package for your celebration.
+            Our lead planner will call you within 24 hours.
           </p>
           <div
             data-reveal
@@ -551,11 +529,18 @@ export default function PackagesPage() {
             </button>
             <Link
               href="/contact"
-              className="btn-ghost"
               style={{
                 padding: "15px 40px",
-                borderColor: "rgba(232,197,176,0.3)",
-                color: "var(--blush)",
+                display: "inline-flex",
+                alignItems: "center",
+                background: "transparent",
+                color: "#FAF7F2",
+                border: "1px solid rgba(232,197,176,0.3)",
+                borderRadius: "var(--radius-sm)",
+                fontSize: "var(--text-micro)",
+                letterSpacing: "2.5px",
+                textTransform: "uppercase",
+                fontFamily: "var(--font-body)",
               }}
             >
               Contact Us
@@ -563,12 +548,7 @@ export default function PackagesPage() {
           </div>
         </div>
       </section>
-
-      <style>{`
-        @media (max-width: 1024px) {
-          [data-reveal-stagger] { grid-template-columns: 1fr !important; max-width: 540px; margin: 0 auto; }
-        }
-      `}</style>
+      <style>{`@media(max-width:1024px){[data-reveal-stagger]{grid-template-columns:1fr!important;max-width:540px;margin:0 auto}}`}</style>
     </>
   );
 }

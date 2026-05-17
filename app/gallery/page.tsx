@@ -17,18 +17,15 @@ export default function GalleryPage() {
     activeCategory === "All"
       ? GALLERY_IMAGES
       : GALLERY_IMAGES.filter((img) => img.category === activeCategory);
-
   const lightboxImg = GALLERY_IMAGES.find((img) => img.id === lightbox);
-
   const closeLightbox = useCallback(() => setLightbox(null), []);
 
   return (
     <>
-      {/* Hero */}
       <section
         style={{
-          background: "var(--off-black)",
-          padding: "calc(var(--sec-y) * 1.1) var(--sec-x) var(--sec-y)",
+          background: "var(--bg-hero)",
+          padding: "calc(var(--sec-y)*1.1) var(--sec-x) var(--sec-y)",
           maxWidth: "var(--max-width)",
           margin: "0 auto",
           textAlign: "center",
@@ -47,7 +44,6 @@ export default function GalleryPage() {
             fontFamily: "var(--font-display)",
             fontSize: "var(--text-h1)",
             fontWeight: 300,
-            color: "var(--ivory)",
             lineHeight: 1.08,
             marginBottom: "20px",
           }}
@@ -68,18 +64,17 @@ export default function GalleryPage() {
             lineHeight: 1.8,
           }}
         >
-          Every image here is a real wedding we planned, designed, and delivered
-          — in Bangalore and beyond.
+          Every image here is a real wedding we planned, designed, and
+          delivered.
         </p>
       </section>
 
-      {/* Filter tabs */}
       <div
         style={{
           position: "sticky",
           top: "64px",
           zIndex: 90,
-          background: "rgba(13,8,2,0.92)",
+          background: "var(--bg-navbar)",
           backdropFilter: "blur(16px)",
           borderBottom: "1px solid var(--border)",
           padding: "0 var(--sec-x)",
@@ -109,7 +104,7 @@ export default function GalleryPage() {
                   activeCategory === cat ? "var(--gold)" : "var(--border)",
                 background:
                   activeCategory === cat
-                    ? "rgba(201,151,58,0.12)"
+                    ? "var(--pill-gold-bg, rgba(201,151,58,0.1))"
                     : "transparent",
                 color:
                   activeCategory === cat ? "var(--gold)" : "var(--text-dim)",
@@ -117,7 +112,6 @@ export default function GalleryPage() {
                 letterSpacing: "2px",
                 textTransform: "uppercase",
                 fontFamily: "var(--font-body)",
-                transition: "all var(--t-fast)",
                 cursor: "pointer",
               }}
             >
@@ -127,10 +121,9 @@ export default function GalleryPage() {
         </div>
       </div>
 
-      {/* Masonry grid */}
       <section
         style={{
-          background: "var(--charcoal)",
+          background: "var(--bg-body)",
           padding: "var(--sec-y) var(--sec-x)",
         }}
       >
@@ -141,22 +134,15 @@ export default function GalleryPage() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
-              style={{
-                columns: "3",
-                columnGap: "16px",
-              }}
+              transition={{ duration: 0.35 }}
+              style={{ columns: "3", columnGap: "16px" }}
             >
               {filtered.map((img, i) => (
                 <motion.div
                   key={img.id}
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: i * 0.06,
-                    ease: [0.25, 0.46, 0.45, 0.94],
-                  }}
+                  transition={{ duration: 0.5, delay: i * 0.06 }}
                   onClick={() => setLightbox(img.id)}
                   style={{
                     breakInside: "avoid",
@@ -164,81 +150,71 @@ export default function GalleryPage() {
                     borderRadius: "var(--radius-md)",
                     overflow: "hidden",
                     cursor: "zoom-in",
+                    border: "1px solid var(--border)",
                     position: "relative",
-                    display: "block",
                   }}
                 >
-                  <div style={{ position: "relative", width: "100%" }}>
-                    <Image
-                      src={img.imageUrl}
-                      alt={img.imageAlt}
-                      width={600}
-                      height={i % 3 === 0 ? 750 : i % 3 === 1 ? 480 : 600}
-                      style={{
-                        width: "100%",
-                        height: "auto",
-                        display: "block",
-                        transition: "transform 0.5s var(--ease-gold)",
-                      }}
-                      onMouseEnter={(e) =>
-                        ((e.currentTarget as HTMLImageElement).style.transform =
-                          "scale(1.04)")
-                      }
-                      onMouseLeave={(e) =>
-                        ((e.currentTarget as HTMLImageElement).style.transform =
-                          "scale(1)")
-                      }
-                    />
-                    {/* Hover overlay */}
+                  <Image
+                    src={img.imageUrl}
+                    alt={img.imageAlt}
+                    width={600}
+                    height={i % 3 === 0 ? 750 : i % 3 === 1 ? 480 : 600}
+                    style={{
+                      width: "100%",
+                      height: "auto",
+                      display: "block",
+                      transition: "transform 0.5s var(--ease-gold)",
+                    }}
+                    onMouseEnter={(e) =>
+                      ((e.currentTarget as HTMLImageElement).style.transform =
+                        "scale(1.04)")
+                    }
+                    onMouseLeave={(e) =>
+                      ((e.currentTarget as HTMLImageElement).style.transform =
+                        "scale(1)")
+                    }
+                  />
+                  <div
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      background:
+                        "linear-gradient(to top, var(--overlay-dark) 0%, transparent 55%)",
+                      opacity: 0,
+                      transition: "opacity var(--t-normal)",
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.opacity = "1")}
+                    onMouseLeave={(e) => (e.currentTarget.style.opacity = "0")}
+                  >
                     <div
                       style={{
                         position: "absolute",
-                        inset: 0,
-                        background:
-                          "linear-gradient(to top, rgba(13,8,2,0.8) 0%, transparent 55%)",
-                        opacity: 0,
-                        transition: "opacity var(--t-normal)",
+                        bottom: "16px",
+                        left: "16px",
+                        right: "16px",
                       }}
-                      onMouseEnter={(e) =>
-                        (e.currentTarget.style.opacity = "1")
-                      }
-                      onMouseLeave={(e) =>
-                        (e.currentTarget.style.opacity = "0")
-                      }
                     >
-                      <div
-                        style={{
-                          position: "absolute",
-                          bottom: "16px",
-                          left: "16px",
-                          right: "16px",
-                        }}
+                      <span
+                        className="pill pill-gold"
+                        style={{ marginBottom: "6px", display: "inline-block" }}
                       >
-                        <span
-                          className="pill pill-gold"
-                          style={{
-                            marginBottom: "6px",
-                            display: "inline-block",
-                          }}
-                        >
-                          {img.category}
-                        </span>
-                        <p style={{ fontSize: "13px", color: "var(--ivory)" }}>
-                          {img.caption}
-                        </p>
-                      </div>
-                      <div
-                        style={{
-                          position: "absolute",
-                          top: "50%",
-                          left: "50%",
-                          transform: "translate(-50%,-50%)",
-                          color: "var(--gold)",
-                          fontSize: "24px",
-                        }}
-                      >
-                        ⊕
-                      </div>
+                        {img.category}
+                      </span>
+                      <p style={{ fontSize: "13px", color: "#FAF7F2" }}>
+                        {img.caption}
+                      </p>
+                    </div>
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: "50%",
+                        left: "50%",
+                        transform: "translate(-50%,-50%)",
+                        color: "var(--gold)",
+                        fontSize: "24px",
+                      }}
+                    >
+                      ⊕
                     </div>
                   </div>
                 </motion.div>
@@ -248,7 +224,6 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      {/* Lightbox */}
       <AnimatePresence>
         {lightbox && lightboxImg && (
           <motion.div
@@ -261,7 +236,7 @@ export default function GalleryPage() {
               position: "fixed",
               inset: 0,
               zIndex: 300,
-              background: "rgba(13,8,2,0.97)",
+              background: "rgba(0,0,0,0.95)",
               backdropFilter: "blur(20px)",
               display: "flex",
               alignItems: "center",
@@ -273,7 +248,7 @@ export default function GalleryPage() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.92, opacity: 0 }}
-              transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+              transition={{ duration: 0.35 }}
               onClick={(e) => e.stopPropagation()}
               style={{
                 position: "relative",
@@ -298,7 +273,7 @@ export default function GalleryPage() {
                   right: 0,
                   padding: "24px 28px",
                   background:
-                    "linear-gradient(to top, rgba(13,8,2,0.92) 0%, transparent 100%)",
+                    "linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%)",
                 }}
               >
                 <span
@@ -307,11 +282,10 @@ export default function GalleryPage() {
                 >
                   {lightboxImg.category}
                 </span>
-                <p style={{ fontSize: "14px", color: "var(--ivory)" }}>
+                <p style={{ fontSize: "14px", color: "#FAF7F2" }}>
                   {lightboxImg.caption}
                 </p>
               </div>
-              {/* Close */}
               <button
                 onClick={closeLightbox}
                 style={{
@@ -321,9 +295,9 @@ export default function GalleryPage() {
                   width: "40px",
                   height: "40px",
                   borderRadius: "50%",
-                  background: "rgba(13,8,2,0.7)",
-                  border: "1px solid var(--border)",
-                  color: "var(--ivory)",
+                  background: "rgba(0,0,0,0.6)",
+                  border: "1px solid rgba(255,255,255,0.2)",
+                  color: "#FAF7F2",
                   fontSize: "18px",
                   display: "flex",
                   alignItems: "center",
@@ -333,8 +307,6 @@ export default function GalleryPage() {
                 ×
               </button>
             </motion.div>
-
-            {/* Prev / Next */}
             {["prev", "next"].map((dir) => {
               const idx = filtered.findIndex((i) => i.id === lightbox);
               const target =
@@ -355,8 +327,8 @@ export default function GalleryPage() {
                     width: "48px",
                     height: "48px",
                     borderRadius: "50%",
-                    background: "rgba(13,8,2,0.6)",
-                    border: "1px solid var(--border)",
+                    background: "rgba(0,0,0,0.5)",
+                    border: "1px solid rgba(255,255,255,0.2)",
                     color: "var(--gold)",
                     fontSize: "20px",
                     display: "flex",
@@ -371,11 +343,7 @@ export default function GalleryPage() {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <style>{`
-        @media (max-width: 1024px) { div[style*="columns: 3"] { columns: 2 !important; } }
-        @media (max-width: 640px)  { div[style*="columns: 3"] { columns: 1 !important; } }
-      `}</style>
+      <style>{`@media(max-width:1024px){div[style*="columns: 3"]{columns:2!important}}@media(max-width:640px){div[style*="columns: 3"]{columns:1!important}}`}</style>
     </>
   );
 }

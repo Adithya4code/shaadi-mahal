@@ -17,11 +17,10 @@ export default function ServicesPage() {
 
   return (
     <>
-      {/* ── Page Hero ── */}
       <section
         style={{
-          background: "var(--off-black)",
-          padding: "calc(var(--sec-y) * 1.1) var(--sec-x) var(--sec-y)",
+          background: "var(--bg-hero)",
+          padding: "calc(var(--sec-y)*1.1) var(--sec-x) var(--sec-y)",
           textAlign: "center",
         }}
       >
@@ -39,7 +38,6 @@ export default function ServicesPage() {
               fontFamily: "var(--font-display)",
               fontSize: "var(--text-h1)",
               fontWeight: 300,
-              color: "var(--ivory)",
               lineHeight: 1.08,
               marginBottom: "20px",
             }}
@@ -61,11 +59,8 @@ export default function ServicesPage() {
             }}
           >
             Ten core services, each perfected over 12 years and 500+
-            celebrations. From the first budget meeting to the last dance —
-            we're with you every step.
+            celebrations.
           </p>
-
-          {/* Category filter pills */}
           <div
             data-reveal
             style={{
@@ -95,9 +90,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── Services — Alternating Split ── */}
       <section
-        style={{ background: "var(--charcoal)", padding: "var(--sec-y) 0" }}
+        style={{ background: "var(--bg-body)", padding: "var(--sec-y) 0" }}
       >
         {SERVICES.map((svc, i) => {
           const isEven = i % 2 === 0;
@@ -111,7 +105,6 @@ export default function ServicesPage() {
                 padding: `${i === 0 ? "0" : "80px"} var(--sec-x) 80px`,
               }}
             >
-              {/* Category anchor */}
               <div
                 id={svc.category}
                 style={{
@@ -120,7 +113,6 @@ export default function ServicesPage() {
                   visibility: "hidden",
                 }}
               />
-
               <div
                 style={{
                   display: "grid",
@@ -130,7 +122,6 @@ export default function ServicesPage() {
                   direction: isEven ? "ltr" : "rtl",
                 }}
               >
-                {/* Image */}
                 <div
                   data-reveal={isEven ? "left" : "right"}
                   style={{ direction: "ltr", position: "relative" }}
@@ -141,13 +132,14 @@ export default function ServicesPage() {
                       overflow: "hidden",
                       aspectRatio: "4/5",
                       position: "relative",
+                      border: "1px solid var(--border)",
                     }}
                   >
                     <Image
                       src={svc.imageUrl}
                       alt={svc.imageAlt}
                       fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      sizes="50vw"
                       style={{
                         objectFit: "cover",
                         transition: "transform 0.7s var(--ease-gold)",
@@ -161,18 +153,7 @@ export default function ServicesPage() {
                           "scale(1)")
                       }
                     />
-                    {/* Subtle vignette */}
-                    <div
-                      style={{
-                        position: "absolute",
-                        inset: 0,
-                        boxShadow: "inset 0 0 60px rgba(13,8,2,0.3)",
-                        borderRadius: "var(--radius-lg)",
-                      }}
-                    />
                   </div>
-
-                  {/* Gold corner accent */}
                   <div
                     style={{
                       position: "absolute",
@@ -182,13 +163,11 @@ export default function ServicesPage() {
                       left: isEven ? "auto" : "-20px",
                       width: "100px",
                       height: "100px",
-                      border: "1px solid rgba(201,151,58,0.3)",
+                      border: "1px solid var(--border-hover)",
                       borderRadius: "var(--radius-md)",
                       zIndex: -1,
                     }}
                   />
-
-                  {/* Service number */}
                   <div
                     style={{
                       position: "absolute",
@@ -199,7 +178,7 @@ export default function ServicesPage() {
                       fontFamily: "var(--font-display)",
                       fontSize: "72px",
                       fontWeight: 300,
-                      color: "rgba(201,151,58,0.12)",
+                      color: "var(--border)",
                       lineHeight: 1,
                       userSelect: "none",
                       pointerEvents: "none",
@@ -209,7 +188,6 @@ export default function ServicesPage() {
                   </div>
                 </div>
 
-                {/* Copy */}
                 <div style={{ direction: "ltr" }}>
                   <div
                     style={{
@@ -234,28 +212,25 @@ export default function ServicesPage() {
                       Service {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
-
                   <h2
                     data-reveal={isEven ? "right" : "left"}
                     style={{
                       fontFamily: "var(--font-display)",
                       fontSize: "var(--text-h2)",
                       fontWeight: 300,
-                      color: "var(--ivory)",
                       lineHeight: 1.1,
                       marginBottom: "16px",
                     }}
                   >
                     {svc.name}
                   </h2>
-
                   <p
                     data-reveal
                     style={{
                       fontFamily: "var(--font-display)",
                       fontSize: "18px",
                       fontStyle: "italic",
-                      color: "var(--gold-light)",
+                      color: "var(--gold)",
                       lineHeight: 1.5,
                       marginBottom: "24px",
                       fontWeight: 300,
@@ -263,7 +238,6 @@ export default function ServicesPage() {
                   >
                     "{svc.tagline}"
                   </p>
-
                   <p
                     data-reveal
                     style={{
@@ -275,11 +249,7 @@ export default function ServicesPage() {
                   >
                     {svc.description}
                   </p>
-
-                  <div
-                    data-reveal
-                    style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}
-                  >
+                  <div data-reveal>
                     <button
                       onClick={() => open(`Services — ${svc.name}`)}
                       className="btn-primary"
@@ -289,15 +259,13 @@ export default function ServicesPage() {
                   </div>
                 </div>
               </div>
-
-              {/* Divider between services (not after last) */}
               {i < SERVICES.length - 1 && (
                 <div
                   style={{
                     height: "1px",
                     marginTop: "80px",
                     background:
-                      "linear-gradient(90deg, transparent, rgba(201,151,58,0.15), transparent)",
+                      "linear-gradient(90deg, transparent, var(--border), transparent)",
                   }}
                 />
               )}
@@ -306,10 +274,9 @@ export default function ServicesPage() {
         })}
       </section>
 
-      {/* ── Bottom CTA ── */}
       <section
         style={{
-          background: "var(--charcoal-2)",
+          background: "var(--bg-section)",
           borderTop: "1px solid var(--border)",
           padding: "80px var(--sec-x)",
           textAlign: "center",
@@ -329,7 +296,6 @@ export default function ServicesPage() {
               fontFamily: "var(--font-display)",
               fontSize: "clamp(32px,4vw,56px)",
               fontWeight: 300,
-              color: "var(--ivory)",
               marginBottom: "16px",
             }}
           >
@@ -349,7 +315,7 @@ export default function ServicesPage() {
             }}
           >
             Every service can be included in a custom package. Tell us your
-            story — we'll design the perfect plan around it.
+            story.
           </p>
           <div
             data-reveal
@@ -377,16 +343,7 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-
-      <style>{`
-        @media (max-width: 900px) {
-          [style*="grid-template-columns: 1fr 1fr"] {
-            grid-template-columns: 1fr !important;
-            direction: ltr !important;
-            gap: 40px !important;
-          }
-        }
-      `}</style>
+      <style>{`@media(max-width:900px){[style*="grid-template-columns: 1fr 1fr"]{grid-template-columns:1fr!important;direction:ltr!important;gap:40px!important}}`}</style>
     </>
   );
 }
